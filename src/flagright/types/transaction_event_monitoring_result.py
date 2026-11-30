@@ -9,14 +9,14 @@ from ..core.serialization import FieldMetadata
 from .executed_rules_result import ExecutedRulesResult
 from .hit_rules_details import HitRulesDetails
 from .rule_action import RuleAction
-from .transaction import Transaction
 from .transaction_risk_scoring_result import TransactionRiskScoringResult
+from .transaction_with_status import TransactionWithStatus
 
 
 class TransactionEventMonitoringResult(UniversalBaseModel):
     event_id: typing_extensions.Annotated[str, FieldMetadata(alias="eventId")]
-    transaction: Transaction
-    status: typing.Optional[RuleAction] = None
+    transaction: TransactionWithStatus
+    status: RuleAction
     risk_score_details: typing_extensions.Annotated[
         typing.Optional[TransactionRiskScoringResult], FieldMetadata(alias="riskScoreDetails")
     ] = None
