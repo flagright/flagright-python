@@ -42,6 +42,13 @@ class LegalEntityWithRole(UniversalBaseModel):
     pep_status: typing_extensions.Annotated[
         typing.Optional[typing.List[PepStatus]], FieldMetadata(alias="pepStatus")
     ] = None
+    user_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="userId")] = pydantic.Field(
+        default=None
+    )
+    """
+    Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company
+    """
+
     role: str
 
     if IS_PYDANTIC_V2:

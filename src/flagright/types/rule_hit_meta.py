@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .false_positive_details import FalsePositiveDetails
+from .list_item import ListItem
 from .rule_hit_direction import RuleHitDirection
 from .sanctions_details import SanctionsDetails
 
@@ -27,6 +28,9 @@ class RuleHitMeta(UniversalBaseModel):
     ] = None
     is_ongoing_screening_hit: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="isOngoingScreeningHit")
+    ] = None
+    matched_314_a_list_items: typing_extensions.Annotated[
+        typing.Optional[typing.Dict[str, ListItem]], FieldMetadata(alias="matched314aListItems")
     ] = None
 
     if IS_PYDANTIC_V2:

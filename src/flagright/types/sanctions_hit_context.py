@@ -23,6 +23,33 @@ class SanctionsHitContext(UniversalBaseModel):
     year_of_birth: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="yearOfBirth")] = None
     search_term: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="searchTerm")] = None
     payment_method_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="paymentMethodId")] = None
+    shareholder_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="shareholderId")] = (
+        pydantic.Field(default=None)
+    )
+    """
+    ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+    """
+
+    director_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="directorId")] = pydantic.Field(
+        default=None
+    )
+    """
+    ID (userId) of the director the hit was raised on. Set only for hits on directors (person or company; name, alias or address) that have a userId.
+    """
+
+    associated_party_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="associatedPartyId")] = (
+        pydantic.Field(default=None)
+    )
+    """
+    ID (userId) of the associated party the hit was raised on. Set only for hits on associated parties (person or company; name, alias or address) that have a userId.
+    """
+
+    business_partner_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="businessPartnerId")] = (
+        pydantic.Field(default=None)
+    )
+    """
+    ID (userId) of the business partner the hit was raised on. Set only for hits on business partners (name, alias or address) that have a userId.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
