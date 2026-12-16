@@ -27,7 +27,7 @@ class SanctionsHitContext(UniversalBaseModel):
         pydantic.Field(default=None)
     )
     """
-    ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+    ID (userId) of the shareholder the hit was raised on. Set only for hits on shareholders (person or company; name, alias or address) that have a userId.
     """
 
     director_id: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="directorId")] = pydantic.Field(

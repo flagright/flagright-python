@@ -279,6 +279,10 @@ CountryCode = typing.Union[
         "XY",
         "XZ",
         "N/A",
+        "XXA",
+        "XXB",
+        "XXC",
+        "XXX",
     ],
     typing.Any,
 ]
