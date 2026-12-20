@@ -7,7 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .address import Address
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .counterparty_type import CounterpartyType
 from .email_id import EmailId
 from .joint_entity import JointEntity
@@ -29,7 +29,7 @@ class NppDetails(UniversalBaseModel):
     Account number
     """
 
-    name: typing.Optional[ConsumerName] = None
+    name: typing.Optional[ConsumerNameOne] = None
     email_id: typing_extensions.Annotated[typing.Optional[EmailId], FieldMetadata(alias="emailId")] = None
     contact_number: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="contactNumber")] = (
         pydantic.Field(default=None)

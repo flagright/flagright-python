@@ -17,7 +17,7 @@ from .card_merchant_details import CardMerchantDetails
 from .card_status import CardStatus
 from .card_type import CardType
 from .check_delivery_status import CheckDeliveryStatus
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .correspondent_bank_details import CorrespondentBankDetails
 from .correspondent_generic_bank_details import CorrespondentGenericBankDetails
 from .counterparty_type import CounterpartyType
@@ -46,7 +46,9 @@ class TransactionWithRulesResultDestinationPaymentDetails_Card(UniversalBaseMode
         typing.Optional[str], FieldMetadata(alias="transactionReferenceField")
     ] = None
     f_3_ds_done: typing_extensions.Annotated[typing.Optional[bool], FieldMetadata(alias="3dsDone")] = None
-    name_on_card: typing_extensions.Annotated[typing.Optional[ConsumerName], FieldMetadata(alias="nameOnCard")] = None
+    name_on_card: typing_extensions.Annotated[typing.Optional[ConsumerNameOne], FieldMetadata(alias="nameOnCard")] = (
+        None
+    )
     card_expiry: typing_extensions.Annotated[typing.Optional[CardExpiry], FieldMetadata(alias="cardExpiry")] = None
     pos_details: typing_extensions.Annotated[typing.Optional[PosDetails], FieldMetadata(alias="posDetails")] = None
     card_last_4_digits: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="cardLast4Digits")] = None
@@ -405,7 +407,7 @@ class TransactionWithRulesResultDestinationPaymentDetails_Npp(UniversalBaseModel
         typing.Optional[CounterpartyType], FieldMetadata(alias="counterpartyType")
     ] = None
     account_number: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="accountNumber")] = None
-    name: typing.Optional[ConsumerName] = None
+    name: typing.Optional[ConsumerNameOne] = None
     email_id: typing_extensions.Annotated[typing.Optional[EmailId], FieldMetadata(alias="emailId")] = None
     contact_number: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="contactNumber")] = None
     bsb: typing.Optional[str] = None

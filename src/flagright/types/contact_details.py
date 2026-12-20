@@ -7,7 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .address import Address
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .tag import Tag
 
 
@@ -47,7 +47,7 @@ class ContactDetails(UniversalBaseModel):
     Address(es) of the company
     """
 
-    name: typing.Optional[ConsumerName] = None
+    name: typing.Optional[ConsumerNameOne] = None
     tags: typing.Optional[typing.List[Tag]] = pydantic.Field(default=None)
     """
     Additional information that can be added via tags

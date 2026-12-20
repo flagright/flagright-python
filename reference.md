@@ -736,6 +736,28 @@ client.batch.get_transaction_events(
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+### Failure reason codes
+
+A user that fails validation is not created. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+
+* `DUPLICATE_ID_IN_BATCH`: The same `userId` appears more than once in the batch.
+* `ID_ALREADY_EXISTS`: A user with this `userId` already exists. Use a user event to update it.
+* `RELATED_ID_NOT_FOUND`: `linkedEntities.parentUserId` refers to a user that does not exist.
+* `ATTACHMENT_NOT_FOUND`: An attachment on the user could not be found.
+* `INVALID_TRANSACTION_LIMITS`: A minimum transaction limit is greater than its maximum limit.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -896,6 +918,28 @@ client.batch.get_consumer_users(
 <details><summary><code>client.batch.<a href="src/flagright/batch/client.py">create_business_users</a>(...)</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+### Failure reason codes
+
+A user that fails validation is not created. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+
+* `DUPLICATE_ID_IN_BATCH`: The same `userId` appears more than once in the batch.
+* `ID_ALREADY_EXISTS`: A user with this `userId` already exists. Use a user event to update it.
+* `RELATED_ID_NOT_FOUND`: `linkedEntities.parentUserId` refers to a user that does not exist.
+* `ATTACHMENT_NOT_FOUND`: An attachment on the user could not be found.
+* `INVALID_TRANSACTION_LIMITS`: A minimum transaction limit is greater than its maximum limit.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -1066,6 +1110,27 @@ client.batch.get_business_users(
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+### Failure reason codes
+
+A user event that fails validation is not applied. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+
+* `ID_NOT_FOUND`: No user exists with the event's `userId`.
+* `RELATED_ID_NOT_FOUND`: The updated `linkedEntities.parentUserId` refers to a user that does not exist.
+* `ATTACHMENT_NOT_FOUND`: An attachment on the event could not be found.
+* `INVALID_TRANSACTION_LIMITS`: After the event, a minimum transaction limit of the user would be greater than its maximum limit.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -1226,6 +1291,27 @@ client.batch.get_consumer_user_events(
 <details><summary><code>client.batch.<a href="src/flagright/batch/client.py">create_business_user_events</a>(...)</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+### Failure reason codes
+
+A user event that fails validation is not applied. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+
+* `ID_NOT_FOUND`: No user exists with the event's `userId`.
+* `RELATED_ID_NOT_FOUND`: The updated `linkedEntities.parentUserId` refers to a user that does not exist.
+* `ATTACHMENT_NOT_FOUND`: An attachment on the event could not be found.
+* `INVALID_TRANSACTION_LIMITS`: After the event, a minimum transaction limit of the user would be greater than its maximum limit.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -1664,7 +1750,6 @@ Each consumer user needs two mandatory fields:
 ```python
 from flagright import (
     Address,
-    ConsumerName,
     ContactDetails,
     Flagright,
     LegalDocument,
@@ -1683,11 +1768,11 @@ client.consumer_users.create(
     user_id="96647cfd9e8fe66ee0f3362e011e34e8",
     created_timestamp=1641654664000.0,
     user_details=UserDetails(
-        name=ConsumerName(
-            first_name="Baran",
-            middle_name="Realblood",
-            last_name="Ozkan",
-        ),
+        name={
+            "firstName": "Baran",
+            "middleName": "Realblood",
+            "lastName": "Ozkan",
+        },
         date_of_birth="1991-01-01",
         country_of_residence="US",
         country_of_nationality="DE",

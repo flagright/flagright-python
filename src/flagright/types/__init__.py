@@ -165,7 +165,7 @@ if typing.TYPE_CHECKING:
     from .company_financial_details import CompanyFinancialDetails
     from .company_general_details import CompanyGeneralDetails
     from .company_registration_details import CompanyRegistrationDetails
-    from .consumer_name import ConsumerName
+    from .consumer_name_one import ConsumerNameOne
     from .consumer_user_event import ConsumerUserEvent
     from .consumer_user_event_with_rules_result import ConsumerUserEventWithRulesResult
     from .consumer_user_monitoring_result import ConsumerUserMonitoringResult
@@ -617,7 +617,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyFinancialDetails": ".company_financial_details",
     "CompanyGeneralDetails": ".company_general_details",
     "CompanyRegistrationDetails": ".company_registration_details",
-    "ConsumerName": ".consumer_name",
+    "ConsumerNameOne": ".consumer_name_one",
     "ConsumerUserEvent": ".consumer_user_event",
     "ConsumerUserEventWithRulesResult": ".consumer_user_event_with_rules_result",
     "ConsumerUserMonitoringResult": ".consumer_user_monitoring_result",
@@ -1071,7 +1071,7 @@ __all__ = [
     "CompanyFinancialDetails",
     "CompanyGeneralDetails",
     "CompanyRegistrationDetails",
-    "ConsumerName",
+    "ConsumerNameOne",
     "ConsumerUserEvent",
     "ConsumerUserEventWithRulesResult",
     "ConsumerUserMonitoringResult",

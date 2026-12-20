@@ -217,7 +217,6 @@ class ConsumerUsersClient:
         --------
         from flagright import (
             Address,
-            ConsumerName,
             ContactDetails,
             Flagright,
             LegalDocument,
@@ -236,11 +235,11 @@ class ConsumerUsersClient:
             user_id="96647cfd9e8fe66ee0f3362e011e34e8",
             created_timestamp=1641654664000.0,
             user_details=UserDetails(
-                name=ConsumerName(
-                    first_name="Baran",
-                    middle_name="Realblood",
-                    last_name="Ozkan",
-                ),
+                name={
+                    "firstName": "Baran",
+                    "middleName": "Realblood",
+                    "lastName": "Ozkan",
+                },
                 date_of_birth="1991-01-01",
                 country_of_residence="US",
                 country_of_nationality="DE",
@@ -551,7 +550,6 @@ class AsyncConsumerUsersClient:
         from flagright import (
             Address,
             AsyncFlagright,
-            ConsumerName,
             ContactDetails,
             LegalDocument,
             Tag,
@@ -572,11 +570,11 @@ class AsyncConsumerUsersClient:
                 user_id="96647cfd9e8fe66ee0f3362e011e34e8",
                 created_timestamp=1641654664000.0,
                 user_details=UserDetails(
-                    name=ConsumerName(
-                        first_name="Baran",
-                        middle_name="Realblood",
-                        last_name="Ozkan",
-                    ),
+                    name={
+                        "firstName": "Baran",
+                        "middleName": "Realblood",
+                        "lastName": "Ozkan",
+                    },
                     date_of_birth="1991-01-01",
                     country_of_residence="US",
                     country_of_nationality="DE",

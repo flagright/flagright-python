@@ -6,7 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .country_code import CountryCode
 from .gender import Gender
 from .marital_status import MaritalStatus
@@ -18,7 +18,7 @@ class UserDetails(UniversalBaseModel):
     Model for consumer user personal details
     """
 
-    name: typing.Optional[ConsumerName] = None
+    name: typing.Optional[ConsumerNameOne] = None
     date_of_birth: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="dateOfBirth")] = (
         pydantic.Field(default=None)
     )

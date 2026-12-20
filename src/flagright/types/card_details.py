@@ -14,7 +14,7 @@ from .card_funding import CardFunding
 from .card_merchant_details import CardMerchantDetails
 from .card_status import CardStatus
 from .card_type import CardType
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .counterparty_type import CounterpartyType
 from .country_code import CountryCode
 from .email_id import EmailId
@@ -57,7 +57,9 @@ class CardDetails(UniversalBaseModel):
     Whether 3ds was successfully enforced for the transaction
     """
 
-    name_on_card: typing_extensions.Annotated[typing.Optional[ConsumerName], FieldMetadata(alias="nameOnCard")] = None
+    name_on_card: typing_extensions.Annotated[typing.Optional[ConsumerNameOne], FieldMetadata(alias="nameOnCard")] = (
+        None
+    )
     card_expiry: typing_extensions.Annotated[typing.Optional[CardExpiry], FieldMetadata(alias="cardExpiry")] = None
     pos_details: typing_extensions.Annotated[typing.Optional[PosDetails], FieldMetadata(alias="posDetails")] = None
     card_last_4_digits: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="cardLast4Digits")] = (

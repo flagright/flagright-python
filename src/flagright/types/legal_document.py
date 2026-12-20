@@ -6,7 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .consumer_name import ConsumerName
+from .consumer_name_one import ConsumerNameOne
 from .country_code import CountryCode
 from .tag import Tag
 
@@ -49,7 +49,7 @@ class LegalDocument(UniversalBaseModel):
     """
 
     name_on_document: typing_extensions.Annotated[
-        typing.Optional[ConsumerName], FieldMetadata(alias="nameOnDocument")
+        typing.Optional[ConsumerNameOne], FieldMetadata(alias="nameOnDocument")
     ] = None
     document_issued_state: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="documentIssuedState")
